@@ -268,3 +268,9 @@ The following resources were referred to during the development, implementation,
 This project demonstrates the design and verification of an asynchronous FIFO using Gray-code pointer synchronization and a class-based SystemVerilog testbench.
 
 It provides me the practical experience with RTL design, Clock Domain Crossing, functional coverage, constrained-random testing, and self-checking verification methodologies.
+
+## Author
+
+**Om Patel**  
+B.Tech. Electronics & Communication Engineering  
+Nirma University
