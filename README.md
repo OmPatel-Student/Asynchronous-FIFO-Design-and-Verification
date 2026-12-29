@@ -125,6 +125,19 @@ RTL/
 
 A layered, class-based SystemVerilog testbench was developed to verify FIFO functionality.
 
+```text
+Testbench/
+├── tb_top.sv
+├── fifo_interface.sv
+├── fifo_tb_transaction.sv
+├── tb_observed_transaction.sv
+├── fifo_generator.sv
+├── fifo_driver.sv
+├── fifo_monitor.sv
+├── fifo_scoreboard.sv
+└── fifo_coverage.sv
+```
+
 ### Testbench Components
 
 **1. Transaction**
