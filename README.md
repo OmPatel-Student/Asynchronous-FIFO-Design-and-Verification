@@ -3,7 +3,7 @@
 
 A parameterized **Asynchronous FIFO** designed using Verilog/SystemVerilog, featuring Gray-code pointer synchronization, Clock Domain Crossing (CDC) handling, and a self-checking SystemVerilog verification environment.
 
-The project focuses on RTL design, CDC techniques, FIFO control logic, functional verification, and coverage-driven testing.
+This project focuses on RTL design, CDC technique, FIFO control logic, functional verification, and coverage-driven testing.
 
 ---
 
@@ -267,4 +267,4 @@ The following resources were referred to during the development, implementation,
 
 This project demonstrates the design and verification of an asynchronous FIFO using Gray-code pointer synchronization and a class-based SystemVerilog testbench.
 
-It provides practical experience with RTL design, Clock Domain Crossing, functional coverage, constrained-random testing, and self-checking verification methodologies.
+It provides me the practical experience with RTL design, Clock Domain Crossing, functional coverage, constrained-random testing, and self-checking verification methodologies.
