@@ -41,7 +41,7 @@ This project implements an 8-bit wide, 8-entry asynchronous FIFO using independe
 | Pointer Width | 4 bits |
 | Memory Address Width | 3 bits |
 | Reset | Active-high asynchronous |
-| RTL Language | Verilog / SystemVerilog |
+| RTL Language | SystemVerilog |
 | Verification Language | SystemVerilog |
 | Simulation Tool | Xilinx Vivado 2025.2 / XSim |
 
@@ -116,7 +116,7 @@ Binary pointers are converted into Gray code before crossing clock domains.
 The conversion is performed using:
 
 \[
-Gray = Binary \oplus (Binary >> 1)
+Gray = Binary xor (Binary >> 1)
 \]
 
 Only one bit changes between consecutive Gray-code values, reducing the risk of inconsistent multi-bit pointer sampling during CDC.
@@ -132,11 +132,11 @@ Only one bit changes between consecutive Gray-code values, reducing the risk of 
 
 ```text
 RTL/
-├── Memory.sv
+├── Top_fifo.sv
 ├── Synchonizer.sv
 ├── Write_Domain.sv
 ├── read_domain.sv
-└── Top_fifo.v
+└── memory.v
 ```
 
 | File | Module | Description |
@@ -254,17 +254,15 @@ The following directed and randomized scenarios are included:
 
 | Coverage Group | Coverage |
 |---|---:|
-| Operation Coverage | XX% |
-| Write/Full Coverage | XX% |
-| Read/Empty Coverage | XX% |
-
-*Replace XX% with the actual coverage percentages reported by the simulation.*
+| Operation Coverage | 100% |
+| Write/Full Coverage | 100% |
+| Read/Empty Coverage | 100% |
 
 ### Verification Highlights
 
-- Successfully executed directed and randomized test scenarios.
 - Verified FIFO data ordering using a reference queue.
 - Checked full and empty boundary scenarios.
+- Achieved 100 % Functional Coverage.
 - Exercised simultaneous read and write operations.
 - Achieved 75 passing checks with zero reported failures.
 
@@ -272,27 +270,37 @@ The following directed and randomized scenarios are included:
 
 ## 8. Tools and Technologies
 
-- **HDL:** Verilog, SystemVerilog
+- **HDL:** SystemVerilog
 - **Simulation:** Xilinx Vivado 2025.2 / XSim
 - **Verification:** Class-based SystemVerilog Testbench
 - **Coverage:** SystemVerilog Functional Coverage
-- **Version Control:** Git and GitHub
 
 ---
 
 ## 9. Key Concepts Demonstrated
 
-`RTL Design` · `Asynchronous FIFO` · `Clock Domain Crossing (CDC)` · `Gray Code` · `Metastability` · `Two-Stage Synchronizer` · `SystemVerilog` · `Functional Coverage` · `Self-Checking Testbench` · `Scoreboard` · `Constrained Random Verification` · `FIFO Overflow and Underflow Protection`
+`RTL Design` · `Asynchronous FIFO` · `Clock Domain Crossing (CDC)` · `Gray Code` · `Metastability` · `Two-Stage Synchronizer` · `SystemVerilog` · `Functional Coverage` · `Class Based SV Testbench` · `Self-Checking Testbench` · `Scoreboard` · `Constrained Random Verification` · `FIFO Overflow and Underflow Protection`
 
 ---
 
-## 10. Future Improvements
+## 11. References and Acknowledgements
 
-- Expand constrained-random verification.
-- Improve functional coverage closure.
-- Add reset assertion and recovery scenarios.
-- Perform RTL synthesis and timing analysis.
-- Explore static timing analysis and physical design implementation.
+The following resources were referred to during the development, implementation, verification, and documentation of this project.
+
+1. **SystemVerilog for Verification: A Guide to Learning the Testbench Language Features**
+   - Authors: Chris Spear and Greg Tumbush
+   - Publisher: Springer
+   - Edition: Third Edition, 2012
+   - Relevant topics: SystemVerilog classes, randomization, mailboxes, testbench architecture, and functional coverage.
+   - [Springer – Book Reference](https://link.springer.com/book/10.1007/978-1-4614-0715-7)
+
+2. **AI-Assisted Learning and Documentation**
+   - OpenAI ChatGPT was used as an auxiliary tool for conceptual clarification, debugging assistance, and structuring and refining the project documentation, including the README.
+   - The RTL design code, testbench implementation code, simulation, and verification results were developed and evaluated by the project author Om Patel.
+
+---
+
+*This project was developed for academic learning and practical exploration of RTL design and SystemVerilog-based functional verification.*
 
 ---
 
