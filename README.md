@@ -49,34 +49,6 @@ This project implements an 8-bit wide, 8-entry asynchronous FIFO using independe
 
 ## 3. RTL Design Architecture
 
-### Block Diagram
-
-```mermaid
-flowchart TB
-    subgraph W["Write Clock Domain"]
-        WC["Write Control"]
-        WP["Binary Write Pointer"]
-        WG["Gray Write Pointer"]
-    end
-
-    subgraph R["Read Clock Domain"]
-        RC["Read Control"]
-        RP["Binary Read Pointer"]
-        RG["Gray Read Pointer"]
-    end
-
-    S1["2-Stage Synchronizer"]
-    S2["2-Stage Synchronizer"]
-    MEM[("Dual-Clock FIFO Memory")]
-
-    WC --> WP --> WG
-    WG --> S1 --> RC
-    RC --> RP --> RG
-    RG --> S2 --> WC
-    WP -->|"Write Address"| MEM
-    RP -->|"Read Address"| MEM
-```
-
 ### Main RTL Modules
 
 **1. Write Control Logic**
@@ -152,28 +124,6 @@ RTL/
 ## 5. SystemVerilog Verification Architecture
 
 A layered, class-based SystemVerilog testbench was developed to verify FIFO functionality.
-
-### Testbench Architecture
-
-```mermaid
-flowchart TB
-    GEN["Generator"]
-    TRANS["Transaction Class"]
-    MB1["Generator-to-Driver Mailbox"]
-    DRV["Driver"]
-    DUT["Asynchronous FIFO DUT"]
-    MON["Monitor"]
-    MB2["Monitor-to-Scoreboard Mailbox"]
-    SCB["Scoreboard"]
-    COV["Functional Coverage"]
-
-    GEN --> TRANS --> MB1 --> DRV
-    DRV --> DUT
-    DUT --> MON
-    MON --> MB2 --> SCB
-    DRV --> COV
-    MON --> COV
-```
 
 ### Testbench Components
 
