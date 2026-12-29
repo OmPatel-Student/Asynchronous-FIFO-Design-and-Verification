@@ -300,10 +300,6 @@ The following resources were referred to during the development, implementation,
 
 ---
 
-*This project was developed for academic learning and practical exploration of RTL design and SystemVerilog-based functional verification.*
-
----
-
 ## Conclusion
 
 This project demonstrates the design and verification of an asynchronous FIFO using Gray-code pointer synchronization and a class-based SystemVerilog testbench.
